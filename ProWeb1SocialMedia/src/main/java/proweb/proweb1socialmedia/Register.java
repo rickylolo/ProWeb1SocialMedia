@@ -94,6 +94,7 @@ public class Register extends HttpServlet {
             PreparedStatement comando = conexion.prepareStatement("CALL InsertarUsuario(?,?,?,?,?,?,?);");
             DiskFileItemFactory factory = new DiskFileItemFactory();
             ServletFileUpload upload = new ServletFileUpload(factory);
+            upload.setFileCountMax(10);
             List<FileItem> items = upload.parseRequest(request);
             for(FileItem item : items){
                 if(!item.isFormField()){
