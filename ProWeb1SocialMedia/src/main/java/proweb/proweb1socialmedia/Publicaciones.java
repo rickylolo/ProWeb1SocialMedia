@@ -89,6 +89,7 @@ public class Publicaciones extends HttpServlet {
         PublicacionDTO miPublicacion = new PublicacionDTO();
          DiskFileItemFactory factory = new DiskFileItemFactory();
             ServletFileUpload upload = new ServletFileUpload(factory);
+            upload.setFileCountMax(10);
             List<FileItem> items;
         try {
             items = upload.parseRequest(request);

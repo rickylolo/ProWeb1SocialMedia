@@ -94,6 +94,7 @@ public class Edit extends HttpServlet {
             PreparedStatement comando = conexion.prepareStatement("CALL ActualizarUsuario(?,?,?,?,?,?);");
             DiskFileItemFactory factory = new DiskFileItemFactory();
             ServletFileUpload upload = new ServletFileUpload(factory);
+            upload.setFileCountMax(10);
             List<FileItem> items = upload.parseRequest(request);
               HttpSession session=request.getSession();
             UserDTO user=(UserDTO)session.getAttribute("usuario");
